@@ -215,7 +215,7 @@
             <h3><a href="https://mycookie.dev/" target="_blank" rel="noopener">나의쿠키<span class="arr" aria-hidden="true">↗</span></a></h3>
             <p class="pcard-desc">SSAFY 교육 과정에서 전공 지식의 반복 학습과 학습 기록 관리가 어렵다는 문제에서 시작한 웹 서비스입니다. 1인 개발로 시작해 홈서버 구축, 문제 풀이, 오답 복습, 실시간 대결 및 채팅 기능을 개발했고, 팀원 합류에 맞춰 개발 환경 표준화와 신규 개발자 온보딩 시스템을 구축했습니다.</p>
             <p class="pcard-role"><b>역할</b> 개발 및 운영 / 백엔드, 홈서버 인프라, CI/CD</p>
-            <ul class="tags"><li>Spring Boot</li><li>JPA</li><li>React</li><li>PostgreSQL</li><li>Redis</li><li>Kafka</li><li>Docker</li><li>Cloudflare</li><li>Grafana</li><li>Loki</li></ul>
+            <ul class="tags"><li>Spring Boot</li><li>JPA</li><li>React</li><li>PostgreSQL</li><li>pgvector</li><li>Redis</li><li>Kafka</li><li>Docker</li><li>Cloudflare</li><li>Grafana</li><li>Loki</li></ul>
             <div class="link-row">
               <a class="pill pill-dark" href="https://mycookie.dev/" target="_blank" rel="noopener">서비스 바로가기<span class="arr" aria-hidden="true">↗</span></a>
               <a class="pill" href="https://github.com/AnChanUng/mycookie" target="_blank" rel="noopener">GitHub<span class="arr" aria-hidden="true">↗</span></a>
@@ -234,16 +234,20 @@
           <div class="tasks">
             <details class="task" open>
               <summary>
-                <span class="task-t">2단계 검색 및 재정렬을 통한 RAG 근거 검색 정확도 개선</span>
-                <span class="task-s">Hit@1 <b>86.4% → 96.6%</b>, MRR@5 <b>0.911 → 0.977</b></span>
+                <span class="task-t">PostgreSQL pgvector 기반 RAG 하이브리드 검색 구축</span>
+                <span class="task-s">Hit@1 <b>82.9% → 90.9%</b>, Hit@5 <b>96.6% → 100%</b></span>
               </summary>
               <ul class="bul">
-                <li>단순 벡터 검색에서 질문 표현에 따라 정답 문서의 검색 순위가 달라지는 문제 개선
+                <li>키워드 검색만으로는 질문 표현이 문서와 다르면 정답 문서를 찾지 못하는 문제 개선
                   <ul>
-                    <li>학습 문서 109개를 538개 청크로 분할, 113문항 평가셋 구성</li>
-                    <li>벡터 검색 Top-10 → Cross-Encoder 재정렬 → 최종 Top-5 선택</li>
-                    <li>재정렬 점수 기준 미달 시 LLM 호출을 생략하도록 설계</li>
-                    <li>평가셋 Hit@1 86.4% → 96.6%, MRR@5 0.911 → 0.977</li>
+                    <li>학습 문서와 서비스 안내를 503개 청크로 분할, 113문항 평가셋 구성</li>
+                    <li>별도 벡터 DB 없이 기존 PostgreSQL에 pgvector(HNSW)를 도입해 저장, 색인, 검색 통합</li>
+                    <li>BM25와 벡터 검색 결과를 RRF로 결합해 출처가 다른 근거 5개 선택</li>
+                  </ul>
+                </li>
+                <li>113문항 평가셋에서 키워드 검색 대비 Hit@1 <b>82.9% → 90.9%</b>, Hit@5 <b>96.6% → 100%</b>
+                  <ul>
+                    <li>Cross-Encoder 3종과 LLM 재정렬을 같은 평가셋으로 비교했으나 하이브리드 대비 정확도 이득이 없고 응답이 느려져 제외</li>
                   </ul>
                 </li>
               </ul>
@@ -422,7 +426,7 @@
       <dl class="skill-rows reveal">
         <div><dt>Language</dt><dd><ul class="chips"><li class="hi">Java</li><li class="hi">C/C++</li></ul></dd></div>
         <div><dt>Backend</dt><dd><ul class="chips"><li class="hi">Spring Boot</li><li>JPA</li></ul></dd></div>
-        <div><dt>Database</dt><dd><ul class="chips"><li class="hi">Oracle</li><li class="hi">Tibero</li><li class="hi">PostgreSQL</li><li>MySQL</li><li>Redis</li></ul></dd></div>
+        <div><dt>Database</dt><dd><ul class="chips"><li class="hi">Oracle</li><li class="hi">Tibero</li><li class="hi">PostgreSQL</li><li>pgvector</li><li>MySQL</li><li>Redis</li></ul></dd></div>
         <div><dt>Infra &amp; Ops</dt><dd><ul class="chips"><li class="hi">Linux</li><li class="hi">Unix</li><li class="hi">Docker</li><li>Docker Compose</li><li>Nginx</li><li>Cloudflare Tunnel</li><li>GitHub Actions</li><li>Grafana</li><li>Loki</li><li>AWS EC2</li><li>AWS S3</li></ul></dd></div>
         <div><dt>AI</dt><dd><ul class="chips"><li>LLM</li><li>RAG</li><li>LangChain</li><li>LangGraph</li></ul></dd></div>
       </dl>

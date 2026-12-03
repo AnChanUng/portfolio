@@ -5,14 +5,15 @@
 
 /* ---------- tokens ---------- */
 :root{
-  --bg:#ffffff;
-  --surface:#ffffff;
-  --surface-2:#f5f5f6;
-  --line:#e6e6e9;
-  --line-2:#d1d1d6;
-  --txt:#111113;
-  --txt-2:#55555c;
-  --txt-3:#8e8e96;
+  /* 순백 대신 눈이 편한 미색 바탕(종이 느낌) */
+  --bg:#f4f3ef;
+  --surface:#faf9f6;
+  --surface-2:#ebe9e3;
+  --line:#e0ddd5;
+  --line-2:#cbc7bd;
+  --txt:#1c1c1e;
+  --txt-2:#4d4d52;
+  --txt-3:#87857f;
   --radius:14px;
   --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;

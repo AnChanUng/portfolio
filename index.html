@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://anchanung.github.io/portfolio/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧑‍💻</text></svg>">
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261204-v1">
+<link rel="stylesheet" href="assets/css/style.css?v=20261206-v1">
 <script>
   /* 저장된 테마를 먼저 적용해 깜빡임을 막는다 */
   (function () {
@@ -229,6 +229,18 @@
           </div>
         </div>
 
+        <div class="arch" id="architecture">
+          <div class="infra-head">
+            <h4>Architecture</h4>
+            <a class="blog-pill" href="https://cookie.tistory.com/258" target="_blank" rel="noopener">홈서버 구축기<span class="arr" aria-hidden="true">↗</span></a>
+            <a class="blog-pill" href="https://cookie.tistory.com/247" target="_blank" rel="noopener">CI/CD<span class="arr" aria-hidden="true">↗</span></a>
+          </div>
+          <button type="button" class="shot infra-shot" data-full="assets/img/mycookie/architecture.webp" data-caption="나의쿠키 전체 아키텍처 | Cloudflare Tunnel로 들어온 요청을 홈서버(WSL2, Docker Compose)의 운영(master)과 스테이징(dev)이 처리하고, PostgreSQL, Redis, Kafka를 함께 씁니다. 모니터링은 별도 Compose(Prometheus, Loki, Alloy, Grafana), 배포와 백업은 systemd 타이머가 맡습니다.">
+            <img src="assets/img/mycookie/architecture.webp" alt="나의쿠키 전체 아키텍처 구성도" width="2400" height="1844" loading="lazy" decoding="async">
+          </button>
+          <p class="arch-cap">누르면 크게 볼 수 있어요.</p>
+        </div>
+
         <div class="pcard-detail">
           <h4 class="pcard-detail-h">주요 문제 해결</h4>
           <div class="tasks">
@@ -340,17 +352,6 @@
                 </li>
               </ul>
             </details>
-          </div>
-
-          <div class="infra" id="infra">
-            <div class="infra-head">
-              <h4>Infrastructure</h4>
-              <a class="blog-pill" href="https://cookie.tistory.com/258" target="_blank" rel="noopener">홈서버 구축기<span class="arr" aria-hidden="true">↗</span></a>
-              <a class="blog-pill" href="https://cookie.tistory.com/247" target="_blank" rel="noopener">CI/CD<span class="arr" aria-hidden="true">↗</span></a>
-            </div>
-            <button type="button" class="shot infra-shot" data-full="assets/img/mycookie/infra.webp" data-caption="나의쿠키 인프라 | Cloudflare Tunnel → 홈서버(WSL2, Docker Compose) 운영/스테이징 분리, PostgreSQL, Redis, Kafka, GitHub Actions 자동 배포, pg_dump 백업 → Google Drive">
-              <img src="assets/img/mycookie/infra.webp" alt="나의쿠키 인프라 구성도" width="1600" height="1129" loading="lazy" decoding="async">
-            </button>
           </div>
         </div>
       </article>

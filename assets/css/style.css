@@ -361,3 +361,10 @@ a.blog-pill:hover,.task-link:hover .blog-pill{background:var(--txt);border-color
   .about-rows > div{grid-template-columns:1fr;gap:2px}
 }
 @media print{.about{padding-top:0}}
+
+/* 아키텍처: 프로젝트 개요 바로 아래, 문제 해결 앞 */
+.arch{padding:0 24px 24px}
+.arch .infra-head{padding-top:20px;border-top:1px solid var(--line)}
+.arch-cap{margin-top:6px;font-size:12px;color:var(--txt-3);text-align:right}
+@media (max-width:720px){.arch{padding:0 18px 18px}}
+@media print{.arch-cap{display:none}.arch{break-inside:avoid}}
